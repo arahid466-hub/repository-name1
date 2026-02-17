@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: superai-bot
+    env: docker
+    repo: https://github.com/yourusername/superai-bot
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OPENAI_KEY
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: data
+      mountPath: /app
+      sizeGB: 1
